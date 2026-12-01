@@ -3,22 +3,176 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>{% block title %}TaskFlow{% endblock %}</title>
+
+    <link
+        href="{{ url_for('static', path='/bootstrap.min.css') }}"
+        rel="stylesheet"
+    >
+
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #f4f6fb;
+            color: #20283a;
+        }
+
+        .navbar {
+            background: #17233c;
+        }
+
+        .navbar-brand {
+            font-size: 1.45rem;
+            font-weight: 750;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            margin-right: 8px;
+            border-radius: 9px;
+            background: #647cf5;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .navbar .nav-link {
+            color: #c5ccda;
+            padding: 8px 13px;
+            border-radius: 8px;
+            margin-left: 4px;
+            transition: background .2s, color .2s;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link.active {
+            color: #fff;
+            background: rgba(255, 255, 255, .12);
+        }
+
+        main {
+            flex: 1;
+            padding-top: 42px;
+            padding-bottom: 60px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 2rem;
+            font-weight: 750;
+            letter-spacing: -0.8px;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            color: #778198;
+            margin-bottom: 0;
+        }
+
+        .content-card {
+            background: #fff;
+            border: 1px solid #e9edf4;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 5px 22px rgba(27, 39, 67, .045);
+        }
+
+        .btn-primary {
+            background: #536df0;
+            border-color: #536df0;
+        }
+
+        .btn-primary:hover {
+            background: #4059d5;
+            border-color: #4059d5;
+        }
+
+        .form-control {
+            border-color: #dce2ec;
+            padding: 11px 13px;
+            border-radius: 9px;
+        }
+
+        .form-control:focus {
+            border-color: #8293f5;
+            box-shadow: 0 0 0 .2rem rgba(83, 109, 240, .13);
+        }
+
+        .footer {
+            padding: 22px 0;
+            color: #8992a5;
+            border-top: 1px solid #e9edf4;
+            background: #fff;
+            text-align: center;
+        }
+
+        .footer small {
+            display: block;
+            margin-top: 4px;
+        }
+
+        @media (max-width: 576px) {
+            main {
+                padding-top: 25px;
+            }
+
+            .page-heading h1 {
+                font-size: 1.65rem;
+            }
+
+            .content-card {
+                padding: 20px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <center>
-        <h1><a href="/">TaskFlow</a></h1>
 
-        <nav>
-            <a href="/">Главная</a> |
-            <a href="/tasks">Список задач</a> |
-            <a href="/tasks/new">Создать задачу</a> |
-            <a href="/access-denied">Страница отказа</a>
-        </nav>
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <span class="brand-mark">T</span>TaskFlow
+        </a>
 
-        <hr>
+        <div class="navbar-nav ms-auto flex-row flex-wrap">
+            <a class="nav-link {% block nav_home %}{% endblock %}" href="/">
+                Главная
+            </a>
+            <a class="nav-link {% block nav_tasks %}{% endblock %}" href="/tasks">
+                Задачи
+            </a>
+            <a class="nav-link {% block nav_new_task %}{% endblock %}" href="/tasks/new">
+                Создать задачу
+            </a>
+            <a class="nav-link {% block nav_error %}{% endblock %}" href="/access-denied">
+                Страница отказа
+            </a>
+        </div>
+    </div>
+</nav>
 
-        {% block content %}{% endblock %}
-    </center>
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <span>TaskFlow — система управления задачами</span>
+        <small>Версия {{ version | default('0.0.4') }}</small>
+    </div>
+</footer>
+
 </body>
 </html>

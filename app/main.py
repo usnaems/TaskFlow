@@ -1,7 +1,10 @@
+
 from contextlib import asynccontextmanager
 from pathlib import Path
+
 from fastapi import FastAPI, Form, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from app.database import Base, engine, SessionLocal
@@ -20,8 +23,14 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="TaskFlow",
-    version="0.0.3",
+    version="0.0.4",
     lifespan=lifespan
+)
+
+app.mount(
+    "/static",
+    StaticFiles(directory=str(BASE_DIR / "static")),
+    name="static"
 )
 
 

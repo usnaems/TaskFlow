@@ -2,21 +2,83 @@
 {% extends "base.html" %}
 
 {% block title %}TaskFlow — Новая задача{% endblock %}
+{% block nav_new_task %}active{% endblock %}
 
 {% block content %}
-    <h2>Создание задачи</h2>
 
-    <form action="/tasks/new" method="post">
-        <p>
-            <label for="title">Название задачи:</label><br>
-            <input type="text" id="title" name="title" required>
-        </p>
+<div class="page-heading">
+    <h1>Создание задачи</h1>
+    <p class="page-subtitle">
+        Заполните информацию о новой задаче.
+    </p>
+</div>
 
-        <p>
-            <label for="description">Описание:</label><br>
-            <textarea id="description" name="description" rows="4" cols="40"></textarea>
-        </p>
+<div class="row justify-content-center">
+    <div class="col-lg-9 col-xl-8">
 
-        <button type="submit">Сохранить задачу</button>
-    </form>
+        <div class="content-card">
+
+            <div class="mb-4">
+                <h5 class="fw-bold mb-1">Новая задача</h5>
+                <p class="text-secondary small mb-0">
+                    Укажите название и, при необходимости, описание задачи.
+                </p>
+            </div>
+
+            <form action="/tasks/new" method="post">
+
+                <div class="mb-4">
+                    <label for="title" class="form-label fw-semibold">
+                        Название задачи <span class="text-danger">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="title"
+                        name="title"
+                        maxlength="200"
+                        placeholder="Введите название задачи"
+                        required
+                    >
+
+                    <div class="form-text">
+                        Максимальная длина — 200 символов.
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="description" class="form-label fw-semibold">
+                        Описание
+                    </label>
+
+                    <textarea
+                        class="form-control"
+                        id="description"
+                        name="description"
+                        rows="6"
+                        placeholder="Добавьте описание задачи..."
+                    ></textarea>
+
+                    <div class="form-text">
+                        Дополнительная информация, которая поможет лучше понять задачу.
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 pt-2">
+                    <button type="submit" class="btn btn-primary px-4">
+                        Сохранить задачу
+                    </button>
+
+                    <a href="/tasks" class="btn btn-outline-secondary px-4">
+                        Отмена
+                    </a>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+</div>
+
 {% endblock %}

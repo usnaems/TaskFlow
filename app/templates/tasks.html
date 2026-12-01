@@ -2,19 +2,79 @@
 {% extends "base.html" %}
 
 {% block title %}TaskFlow — Список задач{% endblock %}
+{% block nav_tasks %}active{% endblock %}
 
 {% block content %}
-    <h2>Список задач</h2>
 
-    <p><a href="/tasks/new">Создать новую задачу</a></p>
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 page-heading">
+    <div>
+        <h1>Список задач</h1>
+        <p class="page-subtitle">
+            Все задачи, сохранённые в рабочем пространстве TaskFlow.
+        </p>
+    </div>
+
+    <a href="/tasks/new" class="btn btn-primary px-4">
+        + Создать задачу
+    </a>
+</div>
+
+<div class="content-card">
+
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+        <h5 class="fw-bold mb-0">Мои задачи</h5>
+
+        <span class="badge rounded-pill text-bg-light border text-secondary">
+            Всего: {{ tasks | length }}
+        </span>
+    </div>
 
     {% if tasks %}
-        {% for task in tasks %}
-            <hr>
-            <h3>{{ task.id }}. {{ task.title }}</h3>
-            <p>{{ task.description or "Описание отсутствует" }}</p>
-        {% endfor %}
+
+        <div class="d-flex flex-column gap-3">
+            {% for task in tasks %}
+                <div class="p-3 p-md-4 rounded-3 border">
+                    <div class="d-flex align-items-start gap-3">
+                        <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                             style="width: 40px; height: 40px; background: #e9edff; color: #536df0; font-weight: 700;">
+                            {{ task.id }}
+                        </div>
+
+                        <div class="flex-grow-1">
+                            <h6 class="fw-bold mb-2">
+                                {{ task.title }}
+                            </h6>
+
+                            <p class="text-secondary mb-0"
+                               style="white-space: pre-wrap;">{{ task.description or "Описание отсутствует." }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
     {% else %}
-        <p>Пока задач нет.</p>
+
+        <div class="text-center py-5">
+            <div class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-4"
+                 style="width: 76px; height: 76px; background: #eef1ff; color: #536df0; font-size: 2rem;">
+                ✓
+            </div>
+
+            <h4 class="fw-bold mb-2">Пока нет задач</h4>
+
+            <p class="text-secondary mx-auto mb-4" style="max-width: 420px;">
+                Ваш список пока пуст. Создайте первую задачу,
+                чтобы начать работу с TaskFlow.
+            </p>
+
+            <a href="/tasks/new" class="btn btn-primary px-4">
+                Создать первую задачу
+            </a>
+        </div>
+
     {% endif %}
+
+</div>
+
 {% endblock %}

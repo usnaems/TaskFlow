@@ -2,15 +2,84 @@
 {% extends "base.html" %}
 
 {% block title %}TaskFlow — Главная{% endblock %}
+{% block nav_home %}active{% endblock %}
 
 {% block content %}
-    <h2>Веб-приложение для управления задачами и командной работы</h2>
 
-    <p>Версия {{ version }}</p>
-    <p>Разработка продолжается</p>
+<div class="row align-items-center g-4">
+    <div class="col-lg-7">
+        <span class="badge rounded-pill text-bg-primary mb-3">
+            Управление задачами · Версия {{ version }}
+        </span>
 
-    <p>Создавайте задачи и просматривайте их список.</p>
+        <h1 class="display-5 fw-bold mb-3" style="letter-spacing: -1.5px;">
+            Все ваши задачи
+            <span class="text-primary">в одном месте</span>
+        </h1>
 
-    <p><a href="/tasks/new">Создать задачу</a></p>
-    <p><a href="/tasks">Посмотреть задачи</a></p>
+        <p class="fs-5 text-secondary mb-4">
+            TaskFlow помогает создавать задачи, хранить их в единой системе
+            и быстро находить нужную информацию.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2">
+            <a href="/tasks/new" class="btn btn-primary btn-lg px-4">
+                Создать задачу
+            </a>
+
+            <a href="/tasks" class="btn btn-outline-secondary btn-lg px-4">
+                Посмотреть задачи
+            </a>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="content-card">
+            <div class="d-flex align-items-center justify-content-between mb-4">
+                <div>
+                    <div class="text-secondary small">Рабочее пространство</div>
+                    <h5 class="fw-bold mb-0">TaskFlow</h5>
+                </div>
+
+                <span class="badge rounded-pill text-bg-success">
+                    Готово к работе
+                </span>
+            </div>
+
+            <div class="d-flex align-items-center gap-3 py-3 border-bottom">
+                <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                     style="width: 42px; height: 42px; background: #e4e9ff; color: #536df0; font-size: 1.2rem;">
+                    +
+                </div>
+                <div>
+                    <div class="fw-semibold">Создание задач</div>
+                    <div class="small text-secondary">Добавление новых записей</div>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3 py-3 border-bottom">
+                <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                     style="width: 42px; height: 42px; background: #e4e9ff; color: #536df0; font-size: 1.2rem;">
+                    ≡
+                </div>
+                <div>
+                    <div class="fw-semibold">Список задач</div>
+                    <div class="small text-secondary">Просмотр сохранённых записей</div>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3 pt-3">
+                <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                     style="width: 42px; height: 42px; background: #e4e9ff; color: #536df0; font-size: 1.2rem;">
+                    ✓
+                </div>
+                <div>
+                    <div class="fw-semibold">Хранение данных</div>
+                    <div class="small text-secondary">Сохранение в базе данных PostgreSQL</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 {% endblock %}
