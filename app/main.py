@@ -1,30 +1,33 @@
-
 from contextlib import asynccontextmanager
 from pathlib import Path
 
+from alembic import command
+from alembic.config import Config
 from fastapi import FastAPI, Form, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from app.database import Base, engine, SessionLocal
+from app.database import SessionLocal
 from app import models
 
 BASE_DIR = Path(__file__).resolve().parent
+ROOT_DIR = BASE_DIR.parent
 
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    Base.metadata.create_all(bind=engine)
+    alembic_cfg = Config(str(ROOT_DIR / "alembic.ini"))
+    command.upgrade(alembic_cfg, "head")
     yield
 
 
 app = FastAPI(
     title="TaskFlow",
-    version="0.0.5",
-    lifespan=lifespan
+    version="0.0.6",
+    lifespan=lifespan,
 )
 
 app.mount(
@@ -88,14 +91,16 @@ async def new_task_page(request: Request):
         },
     )
 
-
 @app.post("/tasks/new", response_class=HTMLResponse)
 def create_task(
     request: Request,
     title: str = Form(...),
-    description: str = Form("")
+    description: str = Form(""),
+    priority: str = Form("normal"),
 ):
     title = title.strip()
+    if priority not in {"low", "normal", "high"}:
+        priority = "normal"
 
     if not title:
         return templates.TemplateResponse(
@@ -108,17 +113,16 @@ def create_task(
     with SessionLocal() as db:
         task = models.Task(
             title=title,
-            description=description.strip()
+            description=description.strip(),
+            priority=priority,
         )
-
         db.add(task)
         db.flush()
 
         notification = models.Notification(
             message=f'Задача «{task.title}» успешно создана.',
-            task_id=task.id
+            task_id=task.id,
         )
-
         db.add(notification)
         db.commit()
 
