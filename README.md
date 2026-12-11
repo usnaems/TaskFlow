@@ -4,7 +4,7 @@ TaskFlow — веб-приложение для управления задач�
 
 ## Версия
 
-0.0.4
+0.0.5
 
 ## Технологии
 
@@ -20,9 +20,9 @@ TaskFlow — веб-приложение для управления задач�
 ## Запуск
 
 Репозиторий: https://github.com/usnaems/TaskFlow
-Ветка: lab4
-Pull Request: https://github.com/usnaems/TaskFlow/pull/3
-Образ: danildol/taskflow:0.0.4
+Ветка: lab5
+Pull Request: https://github.com/usnaems/TaskFlow/pull/4
+Образ: danildol/taskflow:0.0.5
 
 ```bash
 git clone -b lab4 https://github.com/usnaems/TaskFlow
