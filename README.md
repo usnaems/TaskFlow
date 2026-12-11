@@ -1,39 +1,43 @@
-
 # TaskFlow
 
-TaskFlow — веб-приложение для управления задачами
-и совместной работы команды.
+TaskFlow — веб-приложение для управления задачами и совместной работы команды.
 
 ## Версия
 
-0.0.1
+0.0.4
 
 ## Технологии
 
-- Python
-- FastAPI
-- Uvicorn
-- Jinja2
-- Docker
+- Python 3.15
+- FastAPI 0.115.12
+- Uvicorn 0.34.2
+- Jinja2 3.1.6
+- SQLAlchemy 2.0.44
+- PostgreSQL 18
+- Bootstrap 5.3.3
+- Docker, Docker Compose
 
-## Запуск через Docker
+## Запуск
 
-Скачать образ:
+Репозиторий: https://github.com/usnaems/TaskFlow
+Ветка: lab4
+Pull Request: https://github.com/usnaems/TaskFlow/pull/<номер>
+Образ: danildol/taskflow:0.0.4
 
 ```bash
-docker pull danildol/taskflow:0.0.1
+git clone -b lab4 https://github.com/usnaems/TaskFlow
+cd TaskFlow
+docker compose up -d
 ```
 
-Запустить приложение:
+Сайт: http://localhost:8080
+
+Остановить:
 
 ```bash
-docker run --rm -p 8080:8080 danildol/taskflow:0.0.1
+docker compose down
 ```
-
-После запуска открыть в браузере:
-
-http://localhost:8080
 
 ## Статус
 
-Разработка продолжается.
+Разработка продолжается. Версия 0.0.4 — оформленный интерфейс на Bootstrap, данные хранятся в PostgreSQL.
