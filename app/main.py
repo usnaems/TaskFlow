@@ -23,7 +23,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="TaskFlow",
-    version="0.0.4",
+    version="0.0.5",
     lifespan=lifespan
 )
 
@@ -54,16 +54,38 @@ def tasks_page(request: Request):
     return templates.TemplateResponse(
         request=request,
         name="tasks.html",
-        context={"tasks": tasks},
+        context={
+            "tasks": tasks,
+            "version": app.version
+        },
     )
+@app.get("/notifications", response_class=HTMLResponse)
+def notifications_page(request: Request):
+    with SessionLocal() as db:
+        notifications = (
+            db.query(models.Notification)
+            .order_by(models.Notification.created_at.desc())
+            .all()
+        )
 
+    return templates.TemplateResponse(
+        request=request,
+        name="notifications.html",
+        context={
+            "notifications": notifications,
+            "version": app.version
+        },
+    )
 
 @app.get("/tasks/new", response_class=HTMLResponse)
 async def new_task_page(request: Request):
     return templates.TemplateResponse(
         request=request,
         name="task_new.html",
-        context={"error": None},
+        context={
+            "error": None,
+            "version": app.version
+        },
     )
 
 
@@ -90,10 +112,17 @@ def create_task(
         )
 
         db.add(task)
+        db.flush()
+
+        notification = models.Notification(
+            message=f'Задача «{task.title}» успешно создана.',
+            task_id=task.id
+        )
+
+        db.add(notification)
         db.commit()
 
     return RedirectResponse(url="/tasks", status_code=303)
-
 
 @app.get("/access-denied", response_class=HTMLResponse)
 async def access_denied(request: Request):

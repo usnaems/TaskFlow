@@ -1,0 +1,39 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="mb-4">Уведомления</h1>
+
+    {% if notifications %}
+        <div class="list-group">
+            {% for notification in notifications %}
+                <div class="list-group-item">
+                    <div class="d-flex justify-content-between">
+                        <strong>{{ notification.message }}</strong>
+                        <span class="badge bg-primary">
+                            {% if notification.is_read %}
+                                Прочитано
+                            {% else %}
+                                Новое
+                            {% endif %}
+                        </span>
+                    </div>
+
+                    <div class="text-muted small mt-2">
+                        Задача №{{ notification.task_id }}
+                    </div>
+
+                    <div class="text-muted small">
+                        {{ notification.created_at }}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            Уведомлений пока нет.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

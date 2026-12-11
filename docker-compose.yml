@@ -2,7 +2,7 @@ name: mispisit-dolgov
 
 services:
   app:
-    image: danildol/taskflow:0.0.4
+    image: danildol/taskflow:0.0.5
     ports:
       - "8080:8080"
     environment:
