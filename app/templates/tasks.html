@@ -19,12 +19,59 @@
 </div>
 
 <div class="content-card">
+    <form action="/tasks" method="get" class="mb-4">
+
+    <label for="priority" class="form-label fw-semibold">
+        Фильтр по приоритету
+    </label>
+
+    <div class="d-flex flex-wrap gap-2">
+
+        <select
+            class="form-select"
+            id="priority"
+            name="priority"
+            style="max-width: 240px;"
+        >
+            <option value="all"
+                {% if selected_priority == "all" %}selected{% endif %}>
+                Все задачи
+            </option>
+
+            <option value="high"
+                {% if selected_priority == 'high' %}selected{% endif %}>
+                Высокий
+            </option>
+
+            <option value="normal"
+                {% if selected_priority == 'normal' %}selected{% endif %}>
+                Обычный
+            </option>
+
+            <option value="low"
+                {% if selected_priority == 'low' %}selected{% endif %}>
+                Низкий
+            </option>
+
+        </select>
+
+        <button type="submit" class="btn btn-primary">
+            Применить
+        </button>
+
+        <a href="/tasks" class="btn btn-outline-secondary">
+            Сбросить
+        </a>
+
+    </div>
+
+</form>
 
     <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
         <h5 class="fw-bold mb-0">Мои задачи</h5>
 
         <span class="badge rounded-pill text-bg-light border text-secondary">
-            Всего: {{ tasks | length }}
+            Найдено: {{ tasks | length }}
         </span>
     </div>
 
@@ -69,12 +116,22 @@
                  style="width: 76px; height: 76px; background: #eef1ff; color: #536df0; font-size: 2rem;">
                 ✓
             </div>
+            <h4 class="fw-bold mb-2">
+                {% if selected_priority != 'all' %}
+                    Нет задач с выбранным приоритетом
+                {% else %}
+                    Пока нет задач
+                {% endif %}
+            </h4>
+            <p class="text-secondary mx-auto mb-4"
+                style="max-width: 420px;">
 
-            <h4 class="fw-bold mb-2">Пока нет задач</h4>
-
-            <p class="text-secondary mx-auto mb-4" style="max-width: 420px;">
-                Ваш список пока пуст. Создайте первую задачу,
-                чтобы начать работу с TaskFlow.
+                {% if selected_priority != 'all' %}
+                    Выберите другой приоритет или сбросьте фильтр.
+                {% else %}
+                    Ваш список пока пуст. Создайте первую задачу,
+                    чтобы начать работу с TaskFlow.
+                {% endif %}
             </p>
 
             <a href="/tasks/new" class="btn btn-primary px-4">

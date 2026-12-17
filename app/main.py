@@ -26,7 +26,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="TaskFlow",
-    version="0.0.6",
+    version="0.0.7",
     lifespan=lifespan,
 )
 
@@ -50,18 +50,31 @@ async def home(request: Request):
 
 
 @app.get("/tasks", response_class=HTMLResponse)
-def tasks_page(request: Request):
+def tasks_page(request: Request, priority: str = "all"):
+
+    if priority not in {"all", "low", "normal", "high"}:
+        priority = "all"
+
     with SessionLocal() as db:
-        tasks = db.query(models.Task).order_by(models.Task.id).all()
+        query = db.query(models.Task)
+
+        if priority != "all":
+            query = query.filter(
+                models.Task.priority == priority
+            )
+
+        tasks = query.order_by(models.Task.id).all()
 
     return templates.TemplateResponse(
         request=request,
         name="tasks.html",
         context={
             "tasks": tasks,
+            "selected_priority": priority,
             "version": app.version
         },
     )
+
 @app.get("/notifications", response_class=HTMLResponse)
 def notifications_page(request: Request):
     with SessionLocal() as db:
@@ -78,6 +91,23 @@ def notifications_page(request: Request):
             "notifications": notifications,
             "version": app.version
         },
+    )
+
+@app.post("/notifications/{notification_id}/read")
+def mark_notification_as_read(notification_id: int):
+    with SessionLocal() as db:
+        notification = db.get(
+            models.Notification,
+            notification_id
+        )
+
+        if notification is not None:
+            notification.is_read = True
+            db.commit()
+
+    return RedirectResponse(
+        url="/notifications",
+        status_code=303
     )
 
 @app.get("/tasks/new", response_class=HTMLResponse)
@@ -106,10 +136,22 @@ def create_task(
         return templates.TemplateResponse(
             request=request,
             name="access_denied.html",
-            context={"reason": "Нельзя создать задачу без названия."},
+            context={
+                "reason": "Нельзя создать задачу без названия.",
+                "version": app.version
+            },
             status_code=400,
         )
-
+    if len(title) > 200:
+        return templates.TemplateResponse(
+            request=request,
+            name="access_denied.html",
+            context={
+                "reason": "Название задачи не должно превышать 200 символов.",
+                "version": app.version
+            },
+            status_code=400,
+        )
     with SessionLocal() as db:
         task = models.Task(
             title=title,
@@ -134,7 +176,8 @@ async def access_denied(request: Request):
         request=request,
         name="access_denied.html",
         context={
-            "reason": "Доступ к действию отклонён из-за некорректных данных."
+            "reason": "Доступ к действию отклонён из-за некорректных данных.",
+            "version": app.version
         },
         status_code=400,
     )

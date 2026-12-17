@@ -1,39 +1,89 @@
-
 {% extends "base.html" %}
 
+{% block title %}TaskFlow — Уведомления{% endblock %}
+{% block nav_notifications %}active{% endblock %}
+
 {% block content %}
-<div class="container py-4">
-    <h1 class="mb-4">Уведомления</h1>
+
+<div class="page-heading">
+    <h1>Уведомления</h1>
+    <p class="page-subtitle">
+        История событий в рабочем пространстве TaskFlow.
+    </p>
+</div>
+
+<div class="content-card">
 
     {% if notifications %}
-        <div class="list-group">
+
+        <div class="d-flex flex-column gap-3">
+
             {% for notification in notifications %}
-                <div class="list-group-item">
-                    <div class="d-flex justify-content-between">
+
+                <div class="p-3 p-md-4 rounded-3 border
+                            {% if not notification.is_read %}
+                                border-primary
+                            {% endif %}">
+
+                    <div class="d-flex justify-content-between
+                                align-items-center flex-wrap gap-2">
+
                         <strong>{{ notification.message }}</strong>
-                        <span class="badge bg-primary">
-                            {% if notification.is_read %}
+
+                        {% if notification.is_read %}
+                            <span class="badge text-bg-success">
                                 Прочитано
-                            {% else %}
+                            </span>
+                        {% else %}
+                            <span class="badge text-bg-primary">
                                 Новое
-                            {% endif %}
-                        </span>
+                            </span>
+                        {% endif %}
+
                     </div>
 
-                    <div class="text-muted small mt-2">
+                    <div class="text-secondary small mt-2">
                         Задача №{{ notification.task_id }}
                     </div>
 
-                    <div class="text-muted small">
-                        {{ notification.created_at }}
+                    <div class="text-secondary small">
+                        {{ notification.created_at.strftime('%d.%m.%Y %H:%M') }}
                     </div>
+
+                    {% if not notification.is_read %}
+
+                        <form
+                            action="/notifications/{{ notification.id }}/read"
+                            method="post"
+                            class="mt-3"
+                        >
+                            <button
+                                type="submit"
+                                class="btn btn-outline-primary btn-sm"
+                            >
+                                Отметить прочитанным
+                            </button>
+                        </form>
+
+                    {% endif %}
+
                 </div>
+
             {% endfor %}
+
         </div>
+
     {% else %}
-        <div class="alert alert-info">
-            Уведомлений пока нет.
+
+        <div class="text-center py-5">
+            <h4>Уведомлений пока нет</h4>
+            <p class="text-secondary mb-0">
+                Здесь будут отображаться события системы.
+            </p>
         </div>
+
     {% endif %}
+
 </div>
+
 {% endblock %}
